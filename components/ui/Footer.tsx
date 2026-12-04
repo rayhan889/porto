@@ -1,20 +1,29 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, FileText } from "lucide-react";
 import Link from "next/link";
+import { GithubIcon } from "../icon/GithubIcon";
+import { LinkedinIcon } from "../icon/LinkedinIcon";
 
-const socials: { name: string; url: string }[] = [
+const socials: {
+  name: string;
+  url: string;
+  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+}[] = [
   {
     name: "Resume",
-    url: "https://www.papermark.com/view/cmrc9mu99000nl404bcnp0wvx",
+    url: "https://www.papermark.com/view/cmx8r4k4v0007lc08td0i6z95",
+    icon: FileText,
   },
   {
     name: "GitHub",
     url: "https://github.com/rayhan889",
+    icon: GithubIcon,
   },
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/in/rayhan-atmadja/",
+    icon: LinkedinIcon,
   },
 ];
 
@@ -35,9 +44,14 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`social${social.name}`}
-                  className="text-sm text-muted-foreground hover:text-white transition-colors duration-200"
                 >
-                  {social.name}
+                  {social.icon && (
+                    <social.icon
+                      width={16}
+                      height={16}
+                      className="inline-block mr-1.5 shrink-0 opacity-70 grayscale transition-[filter,opacity] duration-200 hover:opacity-100 hover:grayscale-0"
+                    />
+                  )}
                 </Link>
                 {i < socials.length - 1 && <div className="circle-divider" />}
               </div>
@@ -63,7 +77,7 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-muted-foreground">
               &copy;{" "}
               <span className="font-mono">{new Date().getFullYear()}</span>{" "}
-              Rayhan Hendra Atmadja. All rights reserved.
+              Rayhan Atmadja. Last updated 4 December 2026
             </p>
 
             <button
@@ -71,7 +85,7 @@ export function Footer() {
               className="group text-sm gap-1.5 cursor-pointer flex items-center justify-center sm:justify-start text-muted-foreground hover:text-foreground transition-colors duration-200"
             >
               Scroll to top
-              <ArrowUpRight
+              <ArrowUp
                 size={14}
                 className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />

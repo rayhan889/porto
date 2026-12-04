@@ -1,14 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Bricolage_Grotesque } from "next/font/google";
 import Link from "next/link";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { ArrowUpRight, Mail, MailOpen } from "lucide-react";
 import { useState } from "react";
-
-const bricolageGrotesque = Bricolage_Grotesque({ weight: "700" });
 
 export default function BioParagraph() {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -25,7 +22,7 @@ export default function BioParagraph() {
           href="https://unesa.ac.id"
           target="_blank"
           rel="noopener noreferrer"
-          className="border-b border-transparent hover:border-current transition-colors duration-300"
+          className="border-b border-muted-foreground/50"
         >
           State University of Surabaya (UNESA)
         </Link>{" "}
@@ -34,7 +31,7 @@ export default function BioParagraph() {
           href="https://dot.co.id"
           target="_blank"
           rel="noopener noreferrer"
-          className="border-b border-transparent hover:border-current transition-colors duration-300"
+          className="border-b border-muted-foreground/50"
         >
           DOT Indonesia
         </Link>
@@ -54,7 +51,7 @@ export default function BioParagraph() {
 
 export const IntroSection = () => {
   return (
-    <section className="w-full">
+    <section className="w-ful">
       <div className="flex flex-col space-y-6 sm:space-y-8 md:space-y-10">
         <div className="flex flex-col md:flex-row relative items-start md:items-center gap-y-4 md:gap-x-5">
           <Badge className="flex md:hidden items-center gap-2 p-3 self-start">
@@ -71,17 +68,20 @@ export const IntroSection = () => {
               quality={75}
               priority
               className="shrink-0 rounded-full object-cover grayscale transition-all duration-300 hover:grayscale-0 size-14 sm:size-16 md:size-20"
+              placeholder="blur"
+              blurDataURL="/profile_colored.webp"
+              loading="eager"
             />
             <div className="flex flex-col gap-y-0.5">
               <h3
-                className={`tracking-tighter ${bricolageGrotesque.className} text-lg sm:text-xl md:text-2xl`}
+                className={`tracking-tighter text-lg font-bold sm:text-xl md:text-2xl`}
               >
-                Rayhan Hendra Atmadja
+                Rayhan Atmadja
               </h3>
-              <span className="text-sm sm:text-base md:text-lg text-foreground">
-                Software Engineer & Architect
+              <span className="text-sm sm:text-base md:text-lg text-muted-foreground font-medium tracking-tight">
+                Software engineer & architect
               </span>
-              <span className="text-sm md:text-base font-medium text-muted-foreground">
+              <span className="text-sm text-muted-foreground font-medium">
                 Surabaya, East Java, ID
               </span>
             </div>

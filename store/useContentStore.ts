@@ -11,13 +11,15 @@ import { GoIcon } from "@/components/icon/GoIcon";
 import { DockerIcon } from "@/components/icon/DockerIcon";
 import { PostgresIcon } from "@/components/icon/PostgresIcon";
 import { GrafanaIcon } from "@/components/icon/GrafanaIcon";
-import { TypescriptIcon } from "@/components/icon/NextJSIcon";
+import { TypescriptIcon } from "@/components/icon/TypescriptIcon";
 import { PythonIcon } from "@/components/icon/PythonIcon";
 import { RedisIcon } from "@/components/icon/RedisIcon";
 import { ReactIcon } from "@/components/icon/ReactIcon";
 import { JavaIcon } from "@/components/icon/JavaIcon";
 import { MySqlIcon } from "@/components/icon/MySqlIcon";
 import { MongoDBIcon } from "@/components/icon/MongoDBIcon";
+import { NextJSIcon } from "@/components/icon/NextJSIcon";
+import { KafkaIcon } from "@/components/icon/KafkaIcon";
 
 const experiences: ExperienceItem[] = [
   {
@@ -25,7 +27,7 @@ const experiences: ExperienceItem[] = [
     slug: "coding-teacher",
     company: "Timedoor Academy",
     companyUrl: "https://timedooracademy.com/id/",
-    location: "Surabaya, ID",
+    location: "Surabaya, Indonesia",
     type: "On Site, Part Time",
     startDate: "Jul 2026",
     endDate: "Sept 2026",
@@ -35,50 +37,58 @@ const experiences: ExperienceItem[] = [
     slug: "ai-engineer-cohort",
     company: "Dicoding DBS 2026",
     companyUrl: "https://www.dicoding.com",
-    location: "Bandung, ID",
+    location: "Bandung, Indonesia",
     type: "Remote, Internship",
     startDate: "Feb 2026",
     endDate: "Jul 2026",
+    description: `Built a personalized chatbot specialized in the educational field integrated with RAG (Retrieval Augmented Generation).`,
   },
   {
     title: "Backend Engineer",
     slug: "backend-engineer",
     company: "DOT Indonesia",
     companyUrl: "https://dot.co.id",
-    location: "Malang, ID",
+    location: "Malang, Indonesia",
     type: "Hybrid, Internship",
     startDate: "Jun 2025",
     endDate: "Nov 2025",
+    description:
+      "Develop backend services for Pupuk Indonesia payroll web application using Go. Maintained new features, including database synchronization and background jobs",
   },
   {
-    title: "Coordinator of Practicum Assistant",
-    slug: "coordinator-of-practicum-assistant",
-    company: "UNESA",
+    title: "Teaching and Practicum Assistant",
+    slug: "teaching-and-practicum-assistant",
+    company: "Informatics Engineering Department, UNESA",
     companyUrl: "https://unesa.ac.id",
-    location: "Surabaya, ID",
+    location: "Surabaya, Indonesia",
     type: "Onsite, Part-Time",
     startDate: "Jul 2024",
     endDate: "Jul 2025",
+    description: `Conduct and assess the practicum session for students of Informatics’24 for basic programming and data structure subjects.`,
   },
   {
     title: "Software Engineering Lab Assistant",
     slug: "software-engineering-lab-assistant",
     company: "UNESA",
     companyUrl: "https://unesa.ac.id",
-    location: "Surabaya, ID",
+    location: "Surabaya, Indonesia",
     type: "Onsite, Part-Time",
     startDate: "Jul 2024",
     endDate: "Jul 2026",
+    description:
+      "Assisted lecturers and students in software engineering lab sessions, guiding practicals and reviewing student work.",
   },
   {
     title: "Web Programmer",
     slug: "web-programmer",
     company: "PT. Venturo Pro",
     companyUrl: "https://venturo.id/",
-    location: "Malang, ID",
+    location: "Malang, Indonesia",
     type: "Onsite, Internship",
     startDate: "Jun 2022",
     endDate: "Nov 2022",
+    description:
+      "Built a internal project management (Space) application integrating Laravel for backend service with AngularJS as frontend service.",
   },
 ];
 
@@ -101,8 +111,8 @@ const educations: EducationItem[] = [
 
 const works: WorkItem[] = [
   {
-    title: "Mock Stream Processing Pipeline",
-    category: "System Design",
+    title: "ETL Streaming Pipeline",
+    category: "Data Engineering",
     projectUrl: "https://github.com/rayhan889/mock-streamprocess",
     description:
       "A mock streaming pipeline that simulates ingesting tweets, cleaning them, and sinking the results to MongoDB. Built as a Kafka producer/consumer chain in Go.",
@@ -110,18 +120,20 @@ const works: WorkItem[] = [
     blank: true,
   },
   {
-    title: "XCrawler",
+    title: "XStream",
     category: "Node Package",
-    projectUrl: "https://www.npmjs.com/package/@rayhanhendra/xcrawler",
+    projectUrl: "https://github.com/rayhan889/xstream",
     description:
-      "XCrawler is a robust, stealth-oriented CLI tool built in TypeScript for scraping tweets from X (formerly Twitter). Designed strictly for research purposes, it avoids bot detection using human-like behavior emulation, Playwright stealth plugins, and GraphQL interception.",
-    technologies: [
-      "Playwright",
-      "GraphQL",
-      "Typescript",
-      "Puppeteer",
-      "SQLite",
-    ],
+      "Web crawl engine to simulate near real-time stream from X API. Output clean NDJSON",
+    technologies: ["Playwright", "GraphQL", "Typescript", "Puppeteer"],
+    blank: true,
+  },
+  {
+    title: "Ergosense AI Model",
+    category: "Machine Learning",
+    projectUrl: "https://github.com/Ergo-Sense/ergosense-ai",
+    description: `ML stuff for Ergosense (Drowsiness detection web app). Inc: data manifest, normalization, windowing, baseline with EAR + PERCLOS + CLOSDUR and ST-GCN. Using UTA-RLDD dataset.`,
+    technologies: ["PyTorch", "Mediapipe", "Pandas", "NumPy"],
     blank: true,
   },
   {
@@ -281,27 +293,15 @@ const stacks: StackItem[] = [
   },
   {
     title: "NextJS",
-    icon: ReactIcon,
+    icon: NextJSIcon,
     link: "https://nextjs.org/",
     category: "framework",
   },
   {
-    title: "Gin",
-    icon: ReactIcon,
-    link: "https://gin-gonic.com/en/",
-    category: "framework",
-  },
-  {
-    title: "Gorm",
-    icon: ReactIcon,
-    link: "https://gofiber.io/",
-    category: "framework",
-  },
-  {
-    title: "C++",
-    icon: ReactIcon,
-    link: "https://isocpp.org/",
-    category: "lang",
+    title: "Kafka",
+    icon: KafkaIcon,
+    link: "https://kafka.apache.org/",
+    category: "big-data",
   },
 ];
 

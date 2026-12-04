@@ -131,7 +131,7 @@ export function Navigation() {
       </header>
 
       {isMobileMenuOpen && (
-        <nav className="xl:hidden fixed inset-0 top-[65px] z-40 bg-background flex flex-col p-6 space-y-24 animate-in fade-in slide-in-from-top-4 duration-200">
+        <nav className="xl:hidden fixed inset-0 top-16.25 z-40 bg-background flex flex-col p-6 space-y-24 animate-in fade-in slide-in-from-top-4 duration-200">
           <ul className="flex gap-6 flex-col mt-4">
             {links.map((link, index) => (
               <li key={link.href} className="flex items-center gap-x-3">
@@ -143,7 +143,7 @@ export function Navigation() {
                   className={cn(
                     "text-xl font-medium transition-all hover:text-accent-foreground",
                     link.href === pathname
-                      ? "text-white"
+                      ? "text-foreground"
                       : "text-muted-foreground",
                   )}
                 >
@@ -158,13 +158,13 @@ export function Navigation() {
             </h3>
             <p className="text-xs text-muted-foreground">
               &copy; {new Date().getFullYear()} Rayhan Hendra Atmadja. <br />{" "}
-              All rights reserved.
+              Last updated 4 December 2026
             </p>
           </div>
         </nav>
       )}
 
-      <nav className="hidden lg:block lg:fixed top-24 left-24 z-50">
+      <nav className="hidden lg:block lg:fixed top-1/3 left-42 z-50">
         <div className="max-w-6xl mx-2 px-4 py-4 h-auto flex flex-col gap-3">
           <NavIcon
             pathname={pathname}
@@ -172,7 +172,7 @@ export function Navigation() {
             className="text-muted-foreground"
           />
           <span className="font-medium text-muted-foreground">Menu</span>
-          <ul className="flex gap-2 flex-col">
+          <ul className="flex gap-4 flex-col">
             {links.map((link, index) => {
               return (
                 <li key={link.href} className="flex items-center gap-x-2">
@@ -184,7 +184,7 @@ export function Navigation() {
                     className={cn(
                       "font-medium transition-all hover:text-accent-foreground hover:translate-x-2",
                       link.href === pathname
-                        ? "text-white"
+                        ? "text-current"
                         : "text-muted-foreground",
                     )}
                   >

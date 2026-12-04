@@ -2,6 +2,8 @@ import React from "react";
 import { useContentStore } from "@/store/useContentStore";
 import { type Metadata } from "next";
 import Link from "next/link";
+import { DataTable } from "@/components/ui/DataTable";
+import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
 
 const CATEGORY_LABELS: Record<string, string> = {
   lang: "Languages",
@@ -10,6 +12,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   container: "Container",
   testing: "Testing",
   tool: "Tools",
+  "big-data": "Big Data",
 };
 
 const CATEGORY_ORDER = [
@@ -19,7 +22,38 @@ const CATEGORY_ORDER = [
   "container",
   "testing",
   "tool",
+  "big-data",
 ];
+
+const ExternalLink = ({
+  href,
+  children,
+}: {
+  href?: string;
+  children: React.ReactNode;
+}) => (
+  <Link
+    href={href || "#"}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-block text-foreground border-b border-transparent hover:border-muted-foreground/50 transition-colors duration-300"
+  >
+    {children}
+  </Link>
+);
+
+const TableSection = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <div className="flex flex-col w-full space-y-3">
+    <h2 className="font-bold text-foreground font-mono">{title}</h2>
+    {children}
+  </div>
+);
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -43,177 +77,109 @@ export default function AboutPage() {
   return (
     <section className="w-full mx-auto flex flex-col space-y-12">
       <div className="flex flex-col items-start space-y-2">
+        <PageBreadcrumb page="About" />
         <h3 className={`tracking-tighter font-bold text-3xl`}>
-          Software Engineer? Backend Focus? Vibe Code?
+          You can define Me as...
         </h3>
         <p className="text-sm md:text-base leading-relaxed text-justify">
-          Basically i enjoy building something fun. challenging. likely new in
+          Someone who enjoys building something fun. challenging. likely new in
           my own way. Lately taking interest in cooking some backend system with
-          Go, Spring and .NET. But yeah of course i vibe code too oftentimes.
+          Rust and Springboot.
         </p>
       </div>
 
-      <div className="flex flex-col w-full space-y-3">
-        <h2 className="font-bold text-foreground font-mono">Stack</h2>
-        <table className="w-full border-collapse">
-          <thead className="hidden md:table-header-group text-left text-xs uppercase font-mono tracking-wider">
-            <tr>
-              <th className="pb-3 pr-4 font-semibold w-1/4">Category</th>
-              <th className="pb-3 pl-4 font-semibold w-3/4">Technologies</th>
-            </tr>
-          </thead>
-          <tbody>
-            {stacksByCategory.map(({ category, items }) => (
-              <tr
-                key={category}
-                className="flex flex-col pb-4 mb-4 last:pb-0 last:mb-0 md:table-row md:py-4 text-sm"
-              >
-                <td className="font-mono text-muted-foreground whitespace-nowrap md:py-4 md:pr-4 md:w-1/4">
-                  {CATEGORY_LABELS[category] ?? category}
-                </td>
+      <TableSection title="Stack">
+        <DataTable
+          rows={stacksByCategory}
+          getKey={(group) => group.category}
+          columns={[
+            {
+              header: "Category",
+              muted: true,
+              className: "w-1/4",
+              cell: (group) =>
+                CATEGORY_LABELS[group.category] ?? group.category,
+            },
+            {
+              header: "Technologies",
+              cell: (group) =>
+                group.items.map((item, i) => (
+                  <React.Fragment key={item.title}>
+                    <ExternalLink href={item.link}>{item.title}</ExternalLink>
+                    {i < group.items.length - 1 && ", "}
+                  </React.Fragment>
+                )),
+            },
+          ]}
+        />
+      </TableSection>
 
-                <td className="text-foreground pt-1 md:pt-0 md:pl-4 md:w-3/4">
-                  {items.map((item, i) => (
-                    <React.Fragment key={item.title}>
-                      <Link
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block text-foreground border-b border-transparent hover:border-current transition-colors duration-300"
-                      >
-                        {item.title}
-                      </Link>
-                      {i < items.length - 1 && ", "}
-                    </React.Fragment>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <TableSection title="Experiences">
+        <DataTable
+          rows={experiences}
+          getKey={(exp, i) => `${exp.slug ?? exp.title}-${i}`}
+          columns={[
+            {
+              header: "Date",
+              muted: true,
+              className: "w-1/4",
+              cell: (exp) => `${exp.startDate} – ${exp.endDate}`,
+            },
+            { header: "Role", className: "w-2/5", cell: (exp) => exp.title },
+            {
+              header: "Company",
+              cell: (exp) => (
+                <ExternalLink href={exp.companyUrl}>{exp.company}</ExternalLink>
+              ),
+            },
+          ]}
+        />
+      </TableSection>
 
-      <div className="flex flex-col w-full space-y-3">
-        <h2 className="font-bold text-foreground font-mono">Experiences</h2>
-        <table className="w-full border-collapse">
-          <thead className="hidden md:table-header-group text-left text-xs uppercase font-mono tracking-wider">
-            <tr>
-              <th className="pb-3 pr-4 font-semibold w-1/4">Date</th>
-              <th className="pb-3 px-4 font-semibold w-2/5">Role</th>
-              <th className="pb-3 pl-4 font-semibold w-1/3">Company</th>
-            </tr>
-          </thead>
-          <tbody>
-            {experiences.map((exp, i) => (
-              <tr
-                key={i}
-                className="flex flex-col pb-4 mb-4 last:pb-0 last:mb-0 md:table-row md:py-4 text-sm"
-              >
-                <td className="font-mono text-muted-foreground whitespace-nowrap md:py-4 md:pr-4 md:w-1/4">
-                  {exp.startDate} – {exp.endDate}
-                </td>
+      <TableSection title="Educations">
+        <DataTable
+          rows={educations}
+          getKey={(edu, i) => `${edu.school}-${i}`}
+          columns={[
+            {
+              header: "Period",
+              muted: true,
+              className: "w-1/4",
+              cell: (edu) => `${edu.startDate} – ${edu.endDate}`,
+            },
+            { header: "Major", className: "w-2/5", cell: (edu) => edu.major },
+            {
+              header: "Institution",
+              cell: (edu) => (
+                <ExternalLink href={edu.schoolUrl}>{edu.school}</ExternalLink>
+              ),
+            },
+          ]}
+        />
+      </TableSection>
 
-                <td className="text-foreground pt-1 md:pt-0 md:px-4 md:w-2/5">
-                  {exp.title}
-                </td>
-
-                <td className="text-foreground md:py-4 md:pl-4 md:w-1/3">
-                  <Link
-                    href={exp.companyUrl || "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block text-foreground border-b border-transparent hover:border-current transition-colors duration-300"
-                  >
-                    {exp.company}
-                  </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex flex-col w-full space-y-3">
-        <h2 className="font-bold text-foreground font-mono">Educations</h2>
-        <table className="w-full border-collapse">
-          <thead className="hidden md:table-header-group text-left text-xs uppercase font-mono tracking-wider">
-            <tr>
-              <th className="pb-3 pr-4 font-semibold w-1/4">Period</th>
-              <th className="pb-3 px-4 font-semibold w-2/5">Major</th>
-              <th className="pb-3 pl-4 font-semibold w-1/3">Institution</th>
-            </tr>
-          </thead>
-          <tbody>
-            {educations.map((edu, i) => (
-              <tr
-                key={i}
-                className="flex flex-col pb-4 mb-4 last:pb-0 last:mb-0 md:table-row md:py-4 text-sm"
-              >
-                <td className="font-mono text-muted-foreground whitespace-nowrap md:py-4 md:pr-4 md:w-1/4">
-                  {edu.startDate} – {edu.endDate}
-                </td>
-
-                <td className="text-foreground pt-1 md:pt-0 md:px-4 md:w-2/5">
-                  {edu.major}
-                </td>
-
-                <td className="text-foreground md:py-4 md:pl-4 md:w-1/3">
-                  <Link
-                    href={edu.schoolUrl || "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block text-foreground border-b border-transparent hover:border-current transition-colors duration-300"
-                  >
-                    {edu.school}
-                  </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="flex flex-col w-full space-y-3">
-        <h2 className="font-bold text-foreground font-mono">
-          Awards & Certifications
-        </h2>
-        <table className="w-full border-collapse">
-          <thead className="hidden md:table-header-group text-left text-xs uppercase font-mono tracking-wider">
-            <tr>
-              <th className="pb-3 pr-4 font-semibold w-1/4">Date</th>
-              <th className="pb-3 px-4 font-semibold w-2/5">Title</th>
-              <th className="pb-3 pl-4 font-semibold w-1/3">Issuer</th>
-            </tr>
-          </thead>
-          <tbody>
-            {awardsCertifications.map((award, i) => (
-              <tr
-                key={i}
-                className="flex flex-col pb-4 mb-4 last:pb-0 last:mb-0 md:table-row md:py-4 text-sm"
-              >
-                <td className="font-mono text-muted-foreground whitespace-nowrap md:py-4 md:pr-4 md:w-1/4">
-                  {award.date}
-                </td>
-
-                <td className="text-foreground pt-1 md:pt-0 md:px-4 md:w-2/5">
-                <Link
-                    href={award.certUrl || "#"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block text-foreground border-b border-transparent hover:border-current transition-colors duration-300"
-                  >
-                    {award.title}
-                  </Link>
-                </td>
-
-                <td className="text-foreground pt-1 md:pt-0 md:px-4 md:w-2/5">
-                  {award.issuer}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <TableSection title="Awards & Certifications">
+        <DataTable
+          rows={awardsCertifications}
+          getKey={(award, i) => `${award.title}-${i}`}
+          columns={[
+            {
+              header: "Date",
+              muted: true,
+              className: "w-1/4",
+              cell: (award) => award.date,
+            },
+            {
+              header: "Title",
+              className: "w-2/5",
+              cell: (award) => (
+                <ExternalLink href={award.certUrl}>{award.title}</ExternalLink>
+              ),
+            },
+            { header: "Issuer", cell: (award) => award.issuer },
+          ]}
+        />
+      </TableSection>
     </section>
   );
 }

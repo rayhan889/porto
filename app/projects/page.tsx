@@ -1,6 +1,7 @@
 import { type Metadata } from "next";
 import { useContentStore } from "@/store/useContentStore";
 import { WorkCard } from "@/components/ui/WorkCard";
+import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -16,6 +17,7 @@ export default function ProjectsPage() {
   return (
     <section className="w-full mx-auto">
       <div className="flex flex-col items-start space-y-2 mb-7">
+        <PageBreadcrumb page="Projects" />
         <h3 className="tracking-tighter font-bold text-3xl">
           Projects & Fun Little Experiments
         </h3>

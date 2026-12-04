@@ -41,7 +41,6 @@ export const Writing = () => {
           <Button
             asChild
             variant="ghost"
-            size="lg"
             className="group w-full md:w-fit flex items-center gap-1.5 transition-all duration-300 hover:bg-accent/50 hover:shadow-sm"
           >
             <Link href="/writings">

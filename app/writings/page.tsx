@@ -1,6 +1,7 @@
 import { type Metadata } from "next";
 import { posts } from "@/.velite";
 import { PostCard } from "@/components/ui/PostCard";
+import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -15,6 +16,7 @@ export default function WritingsPage() {
   return (
     <section className="w-full mx-auto">
       <div className="flex flex-col items-start space-y-2 mb-7">
+        <PageBreadcrumb page="Writings" />
         <h3 className="tracking-tighter font-bold text-3xl">
           Pouring What&apos;s In My Head To These Writings
         </h3>

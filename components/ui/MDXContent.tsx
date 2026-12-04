@@ -173,7 +173,7 @@ const overrides: Record<string, ComponentType<HTMLAttributes<HTMLElement>>> = {
     return (
       <code
         className={cn(
-          "relative rounded bg-neutral-100 px-[0.3rem] py-[0.2rem] font-mono text-sm dark:bg-neutral-800",
+          "relative rounded bg-neutral-100 px-[0.3rem] py-[0.2rem] font-mono text-sm",
           className,
         )}
         {...props}
@@ -222,7 +222,7 @@ export function MDXContent({ code, className }: MDXContentProps) {
   return (
     <div
       className={cn(
-        "prose prose-neutral dark:prose-invert max-w-none",
+        "prose prose-neutral max-w-none",
         className,
       )}
     >

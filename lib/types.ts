@@ -47,5 +47,6 @@ export interface StackItem {
     | "tool"
     | "database"
     | "testing"
-    | "container";
+    | "container"
+    | "big-data";
 }
