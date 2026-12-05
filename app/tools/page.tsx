@@ -1,5 +1,6 @@
 import { type Metadata } from "next";
 import Image from "next/image";
+import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -18,7 +19,7 @@ export default function ToolsPage() {
     {
       label: "Editor",
       title: "VsCode",
-      sub: "IntelliJ, Goland",
+      sub: "Jetbrains, Goland, Kiro",
     },
     {
       label: "Terminal",
@@ -35,10 +36,11 @@ export default function ToolsPage() {
   return (
     <section className="w-full mx-auto">
       <div className="flex flex-col items-start space-y-2 mb-7">
+        <PageBreadcrumb page="Tools" />
         <h3 className={`tracking-tighter font-bold text-3xl`}>
           Day-to-day Sword and Shield
         </h3>
-        <p className="text-sm leading-relaxed text-justify">
+        <p className="text-sm md:text-base leading-relaxed text-justify">
           The exact setup, stacks, and systems I rely on to turn ideas into
           functional products and maintain deep focus.
         </p>
@@ -50,6 +52,7 @@ export default function ToolsPage() {
         width={0}
         height={0}
         loading="eager"
+        priority
         sizes="(max-width: 768px) 100vw, 768px"
         className="my-6 h-full w-full rounded-lg border"
       />
@@ -58,7 +61,7 @@ export default function ToolsPage() {
         {device.map((item) => (
           <div
             key={item.label}
-            className="border bg-background/60 backdrop-blur-sm transform-gpu border-muted rounded-lg p-4"
+            className="border bg-card backdrop-blur-sm transform-gpu border-muted rounded-lg p-4"
           >
             <span className="inline-flex items-center gap-1.5 py-1 rounded-md text-sm font-semiboldw-fit">
               {item.label}
@@ -69,17 +72,6 @@ export default function ToolsPage() {
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="bg-primary/60 rounded-lg px-5 py-4 mt-3.5">
-        <span className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Latest update — Jul 2026
-        </span>
-        <p className="text-sm leading-relaxed text-accent-foreground mt-1.5">
-          Switched from the default Terminal to Ghostty for GPU-accelerated
-          rendering, then rebuilt the prompt on Oh-my-zsh for faster shell
-          startup.
-        </p>
       </div>
     </section>
   );

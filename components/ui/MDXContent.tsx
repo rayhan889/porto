@@ -204,7 +204,7 @@ const overrides: Record<string, ComponentType<HTMLAttributes<HTMLElement>>> = {
   ),
   blockquote: ({ children, ...props }: HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
-      className="mt-6 border-l-2 border-neutral-300 pl-6 italic"
+      className="mt-6 border-l-2 border-neutral-300 pl-6 italic dark:border-neutral-700"
       {...props}
     >
       {children}
