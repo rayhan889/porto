@@ -143,7 +143,7 @@ export function Navigation() {
                   className={cn(
                     "text-xl font-medium transition-all hover:text-accent-foreground",
                     link.href === pathname
-                      ? "text-foreground"
+                      ? "text-white"
                       : "text-muted-foreground",
                   )}
                 >
@@ -184,7 +184,7 @@ export function Navigation() {
                     className={cn(
                       "font-medium transition-all hover:text-accent-foreground hover:translate-x-2",
                       link.href === pathname
-                        ? "text-current"
+                        ? "text-white"
                         : "text-muted-foreground",
                     )}
                   >

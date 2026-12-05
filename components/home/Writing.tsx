@@ -36,7 +36,6 @@ export const Writing = () => {
           ))}
         </div>
 
-        {/* Footer Link Button */}
         <div className="w-full flex items-center justify-end">
           <Button
             asChild

@@ -49,7 +49,7 @@ export function Footer() {
                     <social.icon
                       width={16}
                       height={16}
-                      className="inline-block mr-1.5 shrink-0 opacity-70 grayscale transition-[filter,opacity] duration-200 hover:opacity-100 hover:grayscale-0"
+                      className={`inline-block mr-1.5 shrink-0 transition-[filter,opacity] duration-200 hover:opacity-100 hover:grayscale-0 ${social.name.toLocaleLowerCase().includes("github") ? "invert" : "grayscale"}`}
                     />
                   )}
                 </Link>

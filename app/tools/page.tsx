@@ -61,7 +61,7 @@ export default function ToolsPage() {
         {device.map((item) => (
           <div
             key={item.label}
-            className="border bg-card border-muted rounded-lg p-4"
+            className="border bg-card backdrop-blur-sm transform-gpu border-muted rounded-lg p-4"
           >
             <span className="inline-flex items-center gap-1.5 py-1 rounded-md text-sm font-semiboldw-fit">
               {item.label}

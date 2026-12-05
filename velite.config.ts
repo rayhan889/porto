@@ -64,7 +64,7 @@ export default defineConfig({
       [
         rehypePrettyCode,
         {
-          theme: "github-light",
+          theme: { light: "github-light", dark: "dark-plus" },
           keepBackground: true,
           filterMetaString: (meta: number) => `${meta} showLineNumbers`,
         },

@@ -8,8 +8,8 @@ export const HeroDither = () => {
     >
       <Dither
         backgroundColor="transparent"
-        waveColor="#d4d4d4"
-        colorNum={4}
+        waveColor="#3f3f46"
+        colorNum={3}
         pixelSize={3}
         waveSpeed={0.03}
         scale={0.8}

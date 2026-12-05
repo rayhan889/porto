@@ -8,11 +8,11 @@ export interface PostCard {
   date: string;
 }
 
-export function PostCard({ post }: { post: PostCard }) {
+export function PostCard({ post }: Readonly<{ post: PostCard }>) {
   return (
     <Link
       href={`/writings/${post.slug}`}
-      className="group border bg-card border-muted rounded-lg p-4 flex flex-col space-y-3 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_4px_20px_-12px_rgba(0,0,0,0.12)]"
+      className="group border bg-card backdrop-blur-sm transform-gpu border-muted rounded-lg p-4 flex flex-col space-y-3 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_4px_20px_-12px_rgba(255,255,255,0.1)]"
     >
       <time className="text-xs sm:text-sm font-mono text-muted-foreground whitespace-nowrap transition-colors duration-300 group-hover:text-foreground/70">
         {formatDate(post.date)}

@@ -173,7 +173,7 @@ const overrides: Record<string, ComponentType<HTMLAttributes<HTMLElement>>> = {
     return (
       <code
         className={cn(
-          "relative rounded bg-neutral-100 px-[0.3rem] py-[0.2rem] font-mono text-sm",
+          "relative rounded bg-neutral-100 px-[0.3rem] py-[0.2rem] font-mono text-sm dark:bg-neutral-800",
           className,
         )}
         {...props}
@@ -204,7 +204,7 @@ const overrides: Record<string, ComponentType<HTMLAttributes<HTMLElement>>> = {
   ),
   blockquote: ({ children, ...props }: HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
-      className="mt-6 border-l-2 border-neutral-300 pl-6 italic"
+      className="mt-6 border-l-2 border-neutral-300 pl-6 italic dark:border-neutral-700"
       {...props}
     >
       {children}
@@ -222,7 +222,7 @@ export function MDXContent({ code, className }: MDXContentProps) {
   return (
     <div
       className={cn(
-        "prose prose-neutral max-w-none",
+        "prose prose-neutral dark:prose-invert max-w-none",
         className,
       )}
     >

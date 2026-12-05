@@ -5,6 +5,7 @@ import "katex/dist/katex.min.css";
 import { TimeResolutionHeader } from "@/components/home/TimeResolutionHeader";
 import { Navigation } from "@/components/ui/Navigation";
 import { Footer } from "@/components/ui/Footer";
+import { Motto } from "@/components/ui/Motto";
 import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
@@ -50,9 +51,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      style={{ colorScheme: "dark" }}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col pb-16 xl:pb-0">
         <div className="flex flex-col flex-1 items-center justify-center font-sans relative z-10">
           <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between px-6 md:px-16 sm:items-start pt-32">
             <TimeResolutionHeader />
@@ -61,6 +63,7 @@ export default function RootLayout({
             <Footer />
           </main>
         </div>
+        <Motto />
       </body>
     </html>
   );

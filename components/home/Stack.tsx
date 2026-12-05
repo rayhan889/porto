@@ -25,7 +25,7 @@ const StackChip = ({
     >
       <Icon
         aria-hidden="true"
-        className="size-4 shrink-0 opacity-70 grayscale transition-[filter,opacity] duration-200 group-hover:opacity-100 group-hover:grayscale-0"
+        className={`size-4 shrink-0 opacity-70 transition-[filter,opacity] duration-200 group-hover:opacity-100 group-hover:grayscale-0 ${item.title.toLocaleLowerCase().includes("nextjs") || item.title.toLowerCase().includes("kafka") ? "invert" : "grayscale"}`}
       />
       {item.title}
     </Link>
